@@ -1,5 +1,6 @@
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+// import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { RecognitionCandidateTable } from '@/components/recognition/RecognitionCandidateTable';
 import type { RecognitionDebug } from '@/types/recognition';
 
@@ -16,16 +17,16 @@ const decisionReasonLabels: Record<string, string> = {
     missing_criminal_record: 'Rejected: missing criminal record',
 };
 
-function formatDistance(value?: number | null) {
-    if (value === null || value === undefined) {
-        return 'n/a';
-    }
-    return value.toFixed(4);
-}
+// function formatDistance(value?: number | null) {
+//     if (value === null || value === undefined) {
+//         return 'n/a';
+//     }
+//     return value.toFixed(4);
+// }
 
-function formatBox(box: [number, number, number, number]) {
-    return `x:${box[0]} y:${box[1]} w:${box[2]} h:${box[3]}`;
-}
+// function formatBox(box: [number, number, number, number]) {
+//     return `x:${box[0]} y:${box[1]} w:${box[2]} h:${box[3]}`;
+// }
 
 export function RecognitionDebugPanel({ debug }: RecognitionDebugPanelProps) {
     if (!debug) {
@@ -36,13 +37,13 @@ export function RecognitionDebugPanel({ debug }: RecognitionDebugPanelProps) {
         <Card className="border-zinc-800 bg-zinc-950/60">
             <CardHeader>
                 <CardTitle className="text-base text-zinc-100">Recognition Diagnostics</CardTitle>
-                <CardDescription>
+                {/* <CardDescription>
                     Inspect the backend decision path before trusting a match.
-                </CardDescription>
+                </CardDescription> */}
             </CardHeader>
             <CardContent className="space-y-4">
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                    <div className="rounded-lg border border-zinc-800 bg-zinc-900/70 p-3">
+                    {/* <div className="rounded-lg border border-zinc-800 bg-zinc-900/70 p-3">
                         <p className="text-xs uppercase tracking-wide text-zinc-500">Detected Faces</p>
                         <p className="mt-1 text-xl font-semibold text-zinc-100">{debug.detected_face_count}</p>
                     </div>
@@ -69,7 +70,7 @@ export function RecognitionDebugPanel({ debug }: RecognitionDebugPanelProps) {
                         <p className="mt-1 text-xl font-semibold text-zinc-100">
                             {formatDistance(debug.match_separation_margin)} / {formatDistance(debug.possible_match_separation_margin)}
                         </p>
-                    </div>
+                    </div> */}
                 </div>
 
                 {debug.faces.length === 0 ? (
@@ -97,12 +98,12 @@ export function RecognitionDebugPanel({ debug }: RecognitionDebugPanelProps) {
                                                 {decisionReasonLabels[face.decision_reason] ?? face.decision_reason}
                                             </Badge>
                                         </div>
-                                        <div className="grid gap-2 text-xs text-zinc-400 sm:grid-cols-2 xl:grid-cols-4">
+                                        {/* <div className="grid gap-2 text-xs text-zinc-400 sm:grid-cols-2 xl:grid-cols-4">
                                             <p>Box: <span className="font-mono text-zinc-200">{formatBox(face.box)}</span></p>
                                             <p>Area: <span className="font-mono text-zinc-200">{face.area}</span></p>
                                             <p>Best distance: <span className="font-mono text-zinc-200">{formatDistance(face.best_distance)}</span></p>
                                             <p>Second best: <span className="font-mono text-zinc-200">{formatDistance(face.second_best_distance)}</span></p>
-                                        </div>
+                                        </div> */}
                                     </div>
                                 </div>
 

@@ -15,17 +15,17 @@ interface RecognitionCandidateTableProps {
     isEscalatingCandidateId?: string | null;
 }
 
-function formatDistance(value: number) {
-    return value.toFixed(6);
-}
+// function formatDistance(value: number) {
+//     return value.toFixed(6);
+// }
 
 export function RecognitionCandidateTable({
     candidates,
     selectedCriminalId = null,
     title = 'Candidate identities',
     emptyMessage = 'No candidate identities were returned for this face.',
-    onEscalateMergeReview,
-    isEscalatingCandidateId = null,
+    // onEscalateMergeReview,
+    // isEscalatingCandidateId = null,
 }: RecognitionCandidateTableProps) {
     return (
         <div className="space-y-3">
@@ -46,11 +46,10 @@ export function RecognitionCandidateTable({
                         return (
                             <div
                                 key={`${candidate.face_id}-${index}`}
-                                className={`grid gap-3 rounded-lg border p-3 md:grid-cols-[72px_minmax(0,1fr)_auto] ${
-                                    isSelected
-                                        ? 'border-emerald-700/60 bg-emerald-950/10'
-                                        : 'border-zinc-800 bg-zinc-950/60'
-                                }`}
+                                className={`grid gap-3 rounded-lg border p-3 md:grid-cols-[72px_minmax(0,1fr)_auto] ${isSelected
+                                    ? 'border-emerald-700/60 bg-emerald-950/10'
+                                    : 'border-zinc-800 bg-zinc-950/60'
+                                    }`}
                             >
                                 <div className="overflow-hidden rounded-md border border-zinc-800 bg-zinc-900/60">
                                     <img
@@ -61,7 +60,10 @@ export function RecognitionCandidateTable({
                                 </div>
                                 <div className="min-w-0 space-y-2">
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <p className="truncate text-sm font-semibold text-zinc-100">
+                                        <p
+                                            className="truncate max-w-full text-sm font-semibold text-zinc-100"
+                                            title={`#${index + 1} ${candidate.criminal.name}`}
+                                        >
                                             #{index + 1} {candidate.criminal.name}
                                         </p>
                                         {isSelected ? <Badge variant="success">selected result</Badge> : null}
@@ -69,30 +71,18 @@ export function RecognitionCandidateTable({
                                             {candidate.is_primary ? 'primary face' : 'support face'}
                                         </Badge>
                                     </div>
-                                    <div className="grid gap-2 text-xs text-zinc-400 sm:grid-cols-2 xl:grid-cols-4">
-                                        <p>Distance: <span className="font-mono text-zinc-200">{formatDistance(candidate.distance)}</span></p>
-                                        <p>NIC: <span className="font-mono text-zinc-200">{candidate.criminal.nic || 'n/a'}</span></p>
-                                        <p>Threat: <span className="text-zinc-200">{candidate.criminal.threat_level || 'unknown'}</span></p>
-                                        <p>Embedding: <span className="font-mono text-zinc-200">{candidate.embedding_version}</span></p>
-                                        <p>Template: <span className="font-mono text-zinc-200">{candidate.template_version}</span></p>
-                                        <p>Active: <span className="text-zinc-200">{candidate.active_face_count}</span></p>
-                                        <p>Support: <span className="text-zinc-200">{candidate.support_face_count}</span></p>
-                                        <p>Outlier: <span className="text-zinc-200">{candidate.outlier_face_count}</span></p>
+                                    <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-zinc-400">
+                                        {/* <p className="shrink-0" title={`Distance: ${formatDistance(candidate.distance)}`}>Distance: <span className="font-mono text-zinc-200">{formatDistance(candidate.distance)}</span></p> */}
+                                        <p className="shrink-0" title={`NIC: ${candidate.criminal.nic || 'n/a'}`}>NIC: <span className="font-mono text-zinc-200">{candidate.criminal.nic || 'n/a'}</span></p>
+                                        <p className="shrink-0" title={`Threat: ${candidate.criminal.threat_level || 'unknown'}`}>Threat: <span className="text-zinc-200">{candidate.criminal.threat_level || 'unknown'}</span></p>
+                                        {/* <p className="shrink-0" title={`Embedding: ${candidate.embedding_version}`}>Embedding: <span className="font-mono text-zinc-200">{candidate.embedding_version}</span></p>
+                                        <p className="shrink-0" title={`Template: ${candidate.template_version}`}>Template: <span className="font-mono text-zinc-200">{candidate.template_version}</span></p> */}
+                                        <p className="shrink-0" title={`Active: ${candidate.active_face_count}`}>Active: <span className="text-zinc-200">{candidate.active_face_count}</span></p>
+                                        {/* <p className="shrink-0" title={`Support: ${candidate.support_face_count}`}>Support: <span className="text-zinc-200">{candidate.support_face_count}</span></p>
+                                        <p className="shrink-0" title={`Outlier: ${candidate.outlier_face_count}`}>Outlier: <span className="text-zinc-200">{candidate.outlier_face_count}</span></p> */}
                                     </div>
                                 </div>
                                 <div className="flex flex-wrap items-start justify-start gap-2 md:justify-end">
-                                    {onEscalateMergeReview && selectedCriminalId && candidate.criminal.id !== selectedCriminalId ? (
-                                        <Button
-                                            type="button"
-                                            variant="outline"
-                                            size="sm"
-                                            className="border-amber-900/50 text-amber-300 hover:bg-amber-950/30"
-                                            onClick={() => onEscalateMergeReview(candidate)}
-                                            disabled={isEscalatingCandidateId === candidate.criminal.id}
-                                        >
-                                            {isEscalatingCandidateId === candidate.criminal.id ? 'Escalating...' : 'Escalate Merge Review'}
-                                        </Button>
-                                    ) : null}
                                     <Button asChild variant="outline" size="sm" className="border-zinc-700">
                                         <Link to={`/dashboard/criminals?criminal=${candidate.criminal.id}`}>
                                             <ExternalLink className="mr-2 h-4 w-4" />

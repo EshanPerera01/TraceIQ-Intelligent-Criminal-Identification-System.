@@ -25,12 +25,12 @@ const decisionReasonLabels: Record<string, string> = {
     missing_criminal_record: 'Rejected: missing criminal record',
 };
 
-function formatDistance(value?: number | null) {
-    if (value === null || value === undefined) {
-        return 'n/a';
-    }
-    return value.toFixed(4);
-}
+// function formatDistance(value?: number | null) {
+//     if (value === null || value === undefined) {
+//         return 'n/a';
+//     }
+//     return value.toFixed(4);
+// }
 
 function boxKey(box: [number, number, number, number]) {
     return box.join(':');
@@ -136,7 +136,7 @@ export default function Identify() {
         } catch (reviewError: any) {
             setError(
                 reviewError?.response?.data?.detail ||
-                    'Failed to create a duplicate review case from this recognition result.',
+                'Failed to create a duplicate review case from this recognition result.',
             );
         } finally {
             setEscalatingCandidateId(null);
@@ -297,13 +297,12 @@ export default function Identify() {
                     {results && results.map((result, idx) => (
                         <Card
                             key={idx}
-                            className={`border-l-4 ${
-                                result.status === 'match'
-                                    ? 'border-l-red-500'
-                                    : result.status === 'possible_match'
-                                        ? 'border-l-amber-500'
-                                        : 'border-l-zinc-500'
-                            } bg-zinc-950`}
+                            className={`border-l-4 ${result.status === 'match'
+                                ? 'border-l-red-500'
+                                : result.status === 'possible_match'
+                                    ? 'border-l-amber-500'
+                                    : 'border-l-zinc-500'
+                                } bg-zinc-950`}
                         >
                             {(() => {
                                 const debugFace = getDebugFaceForResult(result);
@@ -327,21 +326,20 @@ export default function Identify() {
                                                             : 'Unknown Individual'}
                                                 </CardTitle>
                                                 <span
-                                                    className={`text-xs px-2 py-1 rounded font-mono ${
-                                                        result.status === 'match'
-                                                            ? 'bg-red-950/50 text-red-400'
-                                                            : result.status === 'possible_match'
-                                                                ? 'bg-amber-950/50 text-amber-300'
-                                                                : 'bg-zinc-800 text-zinc-400'
-                                                    }`}
+                                                    className={`text-xs px-2 py-1 rounded font-mono ${result.status === 'match'
+                                                        ? 'bg-red-950/50 text-red-400'
+                                                        : result.status === 'possible_match'
+                                                            ? 'bg-amber-950/50 text-amber-300'
+                                                            : 'bg-zinc-800 text-zinc-400'
+                                                        }`}
                                                 >
                                                     {result.confidence.toFixed(1)}% Confidence
                                                 </span>
                                             </div>
                                             <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-zinc-500">
                                                 <span>Decision: {decisionReasonLabels[result.decision_reason] ?? result.decision_reason}</span>
-                                                <span>Distance: <span className="font-mono text-zinc-300">{formatDistance(result.distance)}</span></span>
-                                                <span>Box: <span className="font-mono text-zinc-300">{result.box.join(', ')}</span></span>
+                                                {/* <span>Distance: <span className="font-mono text-zinc-300">{formatDistance(result.distance)}</span></span> */}
+                                                {/* <span>Box: <span className="font-mono text-zinc-300">{result.box.join(', ')}</span></span> */}
                                             </div>
                                         </CardHeader>
                                         <CardContent className="space-y-4">
@@ -359,11 +357,10 @@ export default function Identify() {
                                                         <div>
                                                             <p className="text-xs text-zinc-500">Threat Level</p>
                                                             <span
-                                                                className={`inline-flex items-center rounded-full mt-1 px-2 py-0.5 text-xs font-medium border ${
-                                                                    result.status === 'match'
-                                                                        ? 'bg-red-950 text-red-400 border-red-900'
-                                                                        : 'bg-amber-950 text-amber-300 border-amber-900'
-                                                                }`}
+                                                                className={`inline-flex items-center rounded-full mt-1 px-2 py-0.5 text-xs font-medium border ${result.status === 'match'
+                                                                    ? 'bg-red-950 text-red-400 border-red-900'
+                                                                    : 'bg-amber-950 text-amber-300 border-amber-900'
+                                                                    }`}
                                                             >
                                                                 {result.criminal.threat_level}
                                                             </span>
@@ -398,7 +395,7 @@ export default function Identify() {
                                                     onEscalateMergeReview={
                                                         result.criminal
                                                             ? (candidate) =>
-                                                                  handleEscalateMergeReview(result, debugFace, candidate)
+                                                                handleEscalateMergeReview(result, debugFace, candidate)
                                                             : undefined
                                                     }
                                                     isEscalatingCandidateId={escalatingCandidateId}

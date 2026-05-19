@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Users, ShieldAlert, Activity, TrendingUp } from 'lucide-react';
+import { Users, ShieldAlert, Activity } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { statsApi } from '@/api/stats';
 import { healthApi } from '@/api/health';
@@ -48,13 +48,6 @@ export default function Dashboard() {
             description: 'Last 24 hours',
             icon: Activity,
             color: 'text-green-500',
-        },
-        {
-            title: 'Active Cases',
-            value: stats.activeInvestigations,
-            description: 'Ongoing investigations',
-            icon: TrendingUp,
-            color: 'text-yellow-500',
         },
     ];
 
